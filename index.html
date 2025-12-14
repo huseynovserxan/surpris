@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Məryəm 🤍</title>
+
+  <style>
+    :root {
+      --glass: rgba(255, 255, 255, .12);
+      --shadow: rgba(0, 0, 0, .45);
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 15%, #2a1b52 0%, #12062a 42%, #05000c 100%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bgGlow {
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, .11), transparent 38%),
+        radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .09), transparent 40%),
+        radial-gradient(circle at 55% 78%, rgba(255, 255, 255, .08), transparent 42%);
+      filter: blur(22px);
+      z-index: 0;
+      animation: glowPulse 4.6s ease-in-out infinite;
+      transform: scale(1.02);
+    }
+
+    @keyframes glowPulse {
+      0% {
+        opacity: .65;
+        filter: blur(24px);
+        transform: scale(1.01);
+      }
+
+      50% {
+        opacity: .95;
+        filter: blur(18px);
+        transform: scale(1.05);
+      }
+
+      100% {
+        opacity: .65;
+        filter: blur(24px);
+        transform: scale(1.01);
+      }
+    }
+
+    .wrap {
+      width: min(980px, 92vw);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      padding: 18px 16px;
+      background: linear-gradient(180deg, var(--glass), rgba(255, 255, 255, .06));
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 60px var(--shadow);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      font-size: 18px;
+      min-width: 44px;
+    }
+
+    .scene {
+      display: none;
+    }
+
+    .scene.active {
+      display: block;
+    }
+
+    .title {
+      font-size: clamp(22px, 4.2vw, 38px);
+      font-weight: 950;
+      margin: 0 0 8px;
+      letter-spacing: .3px;
+      text-shadow: 0 0 18px rgba(255, 255, 255, .16);
+    }
+
+    .sub {
+      margin: 0;
+      font-size: clamp(14px, 2.2vw, 18px);
+      line-height: 1.6;
+      opacity: .95;
+    }
+
+    .typedLine {
+      display: inline-block;
+      font-weight: 950;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      margin-left: 4px;
+      animation: blink .8s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .btnRow {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+      transition: transform .15s ease, background .2s ease, opacity .2s ease;
+      will-change: transform;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .22);
+    }
+
+    button:active {
+      transform: translateY(1px) scale(.99);
+    }
+
+    /* ✨ əlavə: disabled düymə stili (Qəlbim kilidli olanda) */
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      transform: none !important;
+      background: rgba(255, 255, 255, .10);
+      box-shadow: none;
+    }
+
+    .hint {
+      margin-top: 10px;
+      opacity: .9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cardBtn {
+      padding: 16px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .14);
+      font-weight: 950;
+      min-height: 72px;
+    }
+
+    .tapZone {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .tapHeart {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 950;
+      user-select: none;
+    }
+
+    .tapHeart.done {
+      background: rgba(255, 255, 255, .18);
+      transform: translateY(-1px);
+    }
+
+    .progressWrap {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      padding: 6px;
+    }
+
+    .progressBar {
+      height: 10px;
+      width: 0%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .85);
+      transition: width .25s ease;
+    }
+
+    .secretLine {
+      margin-top: 10px;
+      font-weight: 900;
+      opacity: .95;
+      min-height: 28px;
+    }
+
+    .tapHeart.correct {
+      outline: 2px solid rgba(255, 255, 255, .55);
+      box-shadow: 0 0 22px rgba(255, 255, 255, .25);
+      animation: popSmall .22s ease-out;
+    }
+
+    @keyframes popSmall {
+      from {
+        transform: scale(.96);
+      }
+
+      to {
+        transform: scale(1.04);
+      }
+    }
+
+    .tapHeart.wrong {
+      animation: wobble .22s linear 0s 2;
+    }
+
+    @keyframes wobble {
+      0% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+
+      75% {
+        transform: translateX(-3px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .shake {
+      animation: shake .25s linear 0s 2;
+    }
+
+    @keyframes shake {
+      0% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-6px);
+      }
+
+      50% {
+        transform: translateX(6px);
+      }
+
+      75% {
+        transform: translateX(-4px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .miniHeader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .miniHeart {
+      font-size: 26px;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, .22));
+    }
+
+    .miniText {
+      font-size: 13px;
+      opacity: .88;
+      letter-spacing: .2px;
+    }
+
+    .memoryLine {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .memoryLine.show {
+      opacity: .92;
+      transform: translateY(0);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .45);
+      z-index: 80;
+    }
+
+    .modal .box {
+      width: min(620px, 92vw);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .08));
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 18px;
+      padding: 18px 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+      text-align: center;
+    }
+
+    .modalTop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .modalHeartBtn {
+      cursor: pointer;
+      user-select: none;
+      font-size: 28px;
+      line-height: 1;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, .25));
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: .9;
+      }
+
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    .modal p {
+      margin: 10px 0 0;
+      opacity: .95;
+      line-height: 1.6;
+      min-height: 86px;
+    }
+
+    .heartBurst {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: #fff;
+      pointer-events: none;
+      animation: pop 900ms ease-out forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, .45));
+      z-index: 40;
+    }
+
+    .heartBurst:before,
+    .heartBurst:after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .heartBurst:before {
+      left: -6px;
+      top: 0;
+    }
+
+    .heartBurst:after {
+      left: 0;
+      top: -6px;
+    }
+
+    @keyframes pop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(45deg) scale(.7);
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(45deg) scale(1.35);
+      }
+    }
+
+    .fallHeart {
+      position: fixed;
+      top: -18px;
+      width: 14px;
+      height: 14px;
+      transform: rotate(45deg);
+      background: #fff;
+      border-radius: 2px;
+      opacity: .75;
+      pointer-events: none;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, .25));
+      z-index: 1;
+    }
+
+    .fallHeart:before,
+    .fallHeart:after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .fallHeart:before {
+      left: -7px;
+      top: 0;
+    }
+
+    .fallHeart:after {
+      left: 0;
+      top: -7px;
+    }
+
+    .petal {
+      position: fixed;
+      top: -20px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      opacity: .85;
+      z-index: 1;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, .08));
+    }
+
+    .bgRose {
+      position: fixed;
+      top: -30px;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      opacity: .85;
+      animation: fall linear infinite;
+      z-index: 1;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 130, .18));
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(112vh) rotate(360deg);
+      }
+    }
+
+    .firework {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      pointer-events: none;
+      animation: fw 2.55s ease-out forwards;
+      z-index: 90;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, .35));
+    }
+
+    @keyframes fw {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.14);
+        opacity: 0;
+      }
+    }
+
+    .lightWave {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: none;
+      z-index: 95;
+      border: 2px solid rgba(255, 255, 255, .55);
+      box-shadow: 0 0 40px rgba(255, 255, 255, .22);
+      animation: wave 1.6s ease-out forwards;
+    }
+
+    @keyframes wave {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.7);
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(18);
+      }
+    }
+
+    .letter {
+      margin-top: 10px;
+      padding: 14px 12px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 16px;
+      line-height: 1.75;
+      opacity: .95;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bgGlow"></div>
+
+  <div class="wrap">
+    <div class="card" id="mainCard">
+      <div class="badge" id="topBadge">🤍</div>
+
+      <!-- SCENE 1 -->
+      <div class="scene active" id="s1">
+        <h1 class="title">
+          <span class="typedLine" id="typed1"></span><span class="cursor">|</span>
+        </h1>
+        <p class="sub">Bu linki açmısansa, deməli balaca sürprizim başlayır… 🤍</p>
+        <div class="btnRow">
+          <button id="musicBtn">🎶 Həzin melodiya</button>
+          <button id="go1">Başlayaq ✨</button>
+        </div>
+        <p class="hint">İpucu: Boş yerə toxunsan, ağ ürəklər partlayacaq 🤍</p>
+      </div>
+
+      <!-- SCENE 2 -->
+      <div class="scene" id="s2">
+        <h2 class="title">Məryəm, ağ ürəyi tap 🤍</h2>
+        <p class="sub">3 kartdan birinin altında “bizim simvol” var 😄</p>
+
+        <div class="grid">
+          <button class="cardBtn" data-pick="1">Ürəyim</button>
+          <button class="cardBtn" data-pick="2">Həyatım</button>
+          <button class="cardBtn" data-pick="3">Canım</button>
+        </div>
+
+        <p class="hint" id="game1Hint">Birini seç 😉</p>
+      </div>
+
+      <!-- SCENE 3 -->
+      <div class="scene" id="s3">
+        <h2 class="title">Balaca oyun: 5 ağ ürək 🤍</h2>
+        <p class="sub">Düz ürəkləri tap — hər biri bir sətir açacaq.</p>
+
+        <div class="tapZone" id="tapZone"></div>
+        <p class="hint" id="game2Hint">Başla 😄</p>
+
+        <div class="progressWrap">
+          <div class="progressBar" id="progressBar"></div>
+        </div>
+        <div class="secretLine" id="secretLine"></div>
+      </div>
+
+      <!-- SCENE 4 -->
+      <div class="scene" id="s4">
+        <div class="miniHeader">
+          <div class="miniHeart">🤍</div>
+          <div class="miniText">Burada sənə kiçik mesajım var</div>
+        </div>
+
+        <h2 class="title">
+          <span class="typedLine" id="typedName"></span><span class="cursor">|</span>
+        </h2>
+
+        <p class="sub" id="msgLine"></p>
+
+        <p class="memoryLine" id="memoryLine">Bunu bəlkə də bilmirsən… amma sən həyatıma gələndən hərşey gözəlləşib ✨🤍
+        </p>
+
+        <div class="btnRow">
+          <button id="nextMsg">Başqa mesaj ✨</button>
+          <button id="toExtra">Davam edək 🤍</button>
+        </div>
+      </div>
+
+      <!-- SCENE 5 -->
+      <div class="scene" id="s5">
+        <h2 class="title">Həyatım, sən mənim üçün nə ifadə edirsən...?🤍</h2>
+
+        <!-- ✅ DƏYİŞDİ: “əvvəl kənarlardan başla” mesajı -->
+        <p class="sub">
+          Hansı seçsən, cavabım var… amma biri “ən doğru”sudur 😍<br>
+          <b>İpucu:</b> əvvəl kənarlardan başla (Gözəllik + Hüzur), sonra ortanı seç 🤍
+        </p>
+
+        <div class="btnRow">
+          <button class="pickBtn" data-pick="beauty">Gözəllik</button>
+
+          <!-- ✅ DƏYİŞDİ: əvvəl disabled -->
+          <button class="pickBtn special" data-pick="heart" id="heartPick" disabled
+            title="Əvvəl kənarlardakı ikisini oxu 🤍">
+            Qəlbim
+          </button>
+
+          <button class="pickBtn" data-pick="peace">Hüzur</button>
+        </div>
+
+        <div class="btnRow">
+          <button id="toLove">Son hissəyə keçək 🤍</button>
+        </div>
+      </div>
+
+      <!-- SCENE 6 -->
+      <div class="scene" id="s6">
+        <h2 class="title">Məni sevirsən? 😄</h2>
+        <p class="sub">Səmimi de… “Yox” bunu seç gör nə olur 😅</p>
+
+        <div class="btnRow" id="loveRow">
+          <button id="yesBtn">Hə 🤍</button>
+          <button id="noBtn">Yox 😅</button>
+        </div>
+
+        <p class="hint">“Hə” basanda… hər şey tamamlanacaq 🤍</p>
+      </div>
+
+      <!-- SCENE 7 -->
+      <div class="scene" id="s7">
+        <h2 class="title">Bir son söz… 🤍</h2>
+        <p class="sub">Bu səhifə sadəcə oyun deyil.</p>
+        <div class="letter" id="letterBox"></div>
+        <div class="btnRow">
+          <button id="replay">Yenidən bax 🤍</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <div class="modalTop">
+        <div class="modalHeartBtn" id="modalClose" title="Bağla">🤍</div>
+      </div>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <!-- MUSIQI -->
+  <audio id="bgm" loop preload="auto">
+    <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Handel-Halvorsen_Passacaglia.ogg" type="audio/ogg">
+    <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Passacaglia_(Handel-Halvorsen).ogg"
+      type="audio/ogg">
+  </audio>
+
+  <script>
+    // ===== MƏTN =====
+    const girlName = "Məryəm 🤍";
+    const introText = "Həyatımm… sənə kiçik sürprizim var 🤍";
+
+    const messages = [
+      "Səni düşündüyüm anlarda içim qəribə bir sakitlik tapır… 🤍",
+      "Sən mənim üçün sadəcə biri deyilsən… sən içimdəki ən gözəl hisssən 🤍",
+      "Mən səni həyatımda qalıcı olan hiss kimi seçmişəm 🤍",
+      "Sənin varlığın mənə hər şeyin kifayət olduğunu hiss etdirir 🤍"
+    ];
+    let msgIndex = 0;
+
+    const FINAL_READ_MS = 2600;
+
+    // ===== TYPING =====
+    function typeText(el, text, speed = 75) {
+      el.innerHTML = "";
+      let i = 0;
+      return new Promise(res => {
+        (function loop() {
+          const chunk = text.slice(0, i++);
+          el.innerHTML = chunk
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll("\n", "<br>");
+          if (i <= text.length) setTimeout(loop, speed);
+          else res();
+        })();
+      });
+    }
+
+    async function typeWithPause(el, text, pauseMs = 420, speed = 28) {
+      el.textContent = "";
+      await new Promise(r => setTimeout(r, pauseMs));
+      await typeText(el, text, speed);
+    }
+
+    // ===== MODAL =====
+    const modal = document.getElementById("modal");
+    const modalText = document.getElementById("modalText");
+    const modalClose = document.getElementById("modalClose");
+
+    function openModal() {
+      modalText.innerHTML = "";
+      modal.style.display = "flex";
+    }
+    function closeModal() { modal.style.display = "none"; }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    async function openModalTyping(plainText, speed = 35, afterHTML = null) {
+      openModal();
+      await typeText(modalText, plainText, speed);
+      if (afterHTML) modalText.innerHTML = afterHTML;
+    }
+
+    // ===== SCENES =====
+    function show(id) {
+      document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      const badge = document.getElementById("topBadge");
+      if (badge) badge.style.display = (id === "s4") ? "none" : "inline-flex";
+
+      if (id === "s1") setTargetVolume(0.20);
+      if (id === "s2") setTargetVolume(0.23);
+      if (id === "s3") setTargetVolume(0.26);
+      if (id === "s4") setTargetVolume(0.24);
+      if (id === "s5") setTargetVolume(0.26);
+      if (id === "s6") setTargetVolume(0.30);
+      if (id === "s7") setTargetVolume(0.22);
+    }
+
+    // ===== AĞ ÜRƏK PARTLAYIŞI =====
+    function heartBurst(x, y, count = 14) {
+      for (let n = 0; n < count; n++) {
+        const h = document.createElement("div");
+        h.className = "heartBurst";
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.setProperty("--dx", (Math.random() * 260 - 130) + "px");
+        h.style.setProperty("--dy", (Math.random() * 260 - 160) + "px");
+        h.style.transform = `translate(-50%,-50%) rotate(45deg) scale(${0.8 + Math.random() * 0.7})`;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 950);
+      }
+    }
+
+    window.addEventListener("pointerdown", (e) => {
+      if (e.target.tagName === "BUTTON") return;
+      heartBurst(e.clientX, e.clientY, 10);
+    });
+
+    function randomBurst() {
+      const pad = 40;
+      const x = pad + Math.random() * (innerWidth - pad * 2);
+      const y = pad + Math.random() * (innerHeight - pad * 2);
+      heartBurst(x, y, 7 + Math.floor(Math.random() * 6));
+    }
+    setInterval(randomBurst, 1100);
+
+    // ===== FON: AĞ ÜRƏK YAĞIŞI =====
+    function spawnFallingHearts(count = 95) {
+      for (let i = 0; i < count; i++) {
+        const fh = document.createElement("div");
+        fh.className = "fallHeart";
+        fh.style.left = (Math.random() * 100) + "vw";
+        fh.style.animationDuration = (6 + Math.random() * 9) + "s";
+        fh.style.opacity = (0.30 + Math.random() * 0.55);
+        fh.style.filter = `drop-shadow(0 0 8px rgba(255,255,255,${0.10 + Math.random() * 0.20}))`;
+        fh.style.transform = `rotate(45deg) scale(${0.6 + Math.random() * 1.25})`;
+        fh.style.animationDelay = (-Math.random() * 12) + "s";
+        document.body.appendChild(fh);
+      }
+    }
+    spawnFallingHearts(95);
+
+    // ===== GÜLLƏR =====
+    const petals = ["🌸", "🌹", "🌺", "🌷", "💮", "🌼"];
+    for (let i = 0; i < 34; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.textContent = petals[Math.floor(Math.random() * petals.length)];
+      p.style.left = (Math.random() * 100) + "vw";
+      p.style.fontSize = (14 + Math.random() * 18) + "px";
+      p.style.animationDuration = (7 + Math.random() * 9) + "s";
+      p.style.opacity = (0.30 + Math.random() * 0.55);
+      p.style.filter = `blur(${Math.random() * 0.6}px)`;
+      p.style.animationDelay = (-Math.random() * 12) + "s";
+      document.body.appendChild(p);
+    }
+
+    // ===== MAVİ-QIZILI GÜL =====
+    const roseSVG = `
+      <svg viewBox="0 0 64 64" width="26" height="26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2ea7ff"/>
+            <stop offset="1" stop-color="#ffd36b"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#bg)" d="M32 6c-7 0-12 5-12 12 0 4 2 7 5 9-6 2-11 7-11 14 0 9 8 17 18 17s18-8 18-17c0-7-5-12-11-14 3-2 5-5 5-9 0-7-5-12-12-12zm0 8c3 0 5 2 5 5 0 2-1 4-3 5l-2 1-2-1c-2-1-3-3-3-5 0-3 2-5 5-5z"/>
+        <path fill="rgba(255,255,255,.55)" d="M31 26c-5 0-9 4-9 9 0 6 5 11 10 11s10-5 10-11c0-5-4-9-9-9h-2z"/>
+      </svg>`;
+
+    function spawnBlueGoldRoses(count = 22) {
+      for (let i = 0; i < count; i++) {
+        const r = document.createElement("div");
+        r.className = "bgRose";
+        r.innerHTML = roseSVG;
+        r.style.left = (Math.random() * 100) + "vw";
+        r.style.animationDuration = (9 + Math.random() * 10) + "s";
+        r.style.opacity = (0.18 + Math.random() * 0.45);
+        r.style.animationDelay = (-Math.random() * 14) + "s";
+        r.style.transform = `scale(${0.6 + Math.random() * 1.3})`;
+        document.body.appendChild(r);
+      }
+    }
+    spawnBlueGoldRoses(22);
+
+    // ===== FİŞƏNG =====
+    function fireworks(x, y, count = 120) {
+      for (let i = 0; i < count; i++) {
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = x + "px";
+        f.style.top = y + "px";
+        f.style.setProperty("--dx", (Math.random() * 760 - 380) + "px");
+        f.style.setProperty("--dy", (Math.random() * 760 - 380) + "px");
+        f.style.background = "#fff";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 2550);
+      }
+    }
+    function fireworksWaveBig() {
+      fireworks(innerWidth * 0.50, innerHeight * 0.42, 130);
+      setTimeout(() => fireworks(innerWidth * 0.32, innerHeight * 0.58, 120), 260);
+      setTimeout(() => fireworks(innerWidth * 0.68, innerHeight * 0.58, 120), 520);
+    }
+
+    function lightWave() {
+      const w = document.createElement("div");
+      w.className = "lightWave";
+      document.body.appendChild(w);
+      setTimeout(() => w.remove(), 1700);
+    }
+
+    function petalsBurst(durationMs = 2000, extraCount = 26) {
+      const start = Date.now();
+      const timer = setInterval(() => {
+        if (Date.now() - start > durationMs) {
+          clearInterval(timer);
+          return;
+        }
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = petals[Math.floor(Math.random() * petals.length)];
+        p.style.left = (Math.random() * 100) + "vw";
+        p.style.fontSize = (18 + Math.random() * 22) + "px";
+        p.style.animationDuration = (4.8 + Math.random() * 3.8) + "s";
+        p.style.opacity = (0.45 + Math.random() * 0.45);
+        p.style.animationDelay = "0s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 6000);
+      }, Math.max(40, Math.floor(durationMs / extraCount)));
+    }
+
+    // ===== MUSİQİ =====
+    const bgm = document.getElementById("bgm");
+    const musicBtn = document.getElementById("musicBtn");
+    let musicOn = false;
+
+    let audioUnlocked = false;
+    async function unlockAudio() {
+      if (audioUnlocked) return;
+      try {
+        await bgm.play();
+        bgm.pause();
+        bgm.currentTime = 0;
+        audioUnlocked = true;
+      } catch (e) { }
+    }
+    window.addEventListener("pointerdown", unlockAudio, { once: true });
+    window.addEventListener("touchstart", unlockAudio, { once: true });
+
+    let targetVol = 0.22;
+    let volTimer = null;
+
+    function setTargetVolume(v) {
+      targetVol = Math.max(0, Math.min(1, v));
+      if (!musicOn) return;
+      if (volTimer) clearInterval(volTimer);
+      volTimer = setInterval(() => {
+        const cur = bgm.volume;
+        const diff = targetVol - cur;
+        if (Math.abs(diff) < 0.008) {
+          bgm.volume = targetVol;
+          clearInterval(volTimer);
+          volTimer = null;
+          return;
+        }
+        bgm.volume = cur + Math.sign(diff) * 0.008;
+      }, 55);
+    }
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (!musicOn) {
+          await bgm.play();
+          musicOn = true;
+          bgm.volume = 0.18;
+          setTargetVolume(0.22);
+          musicBtn.textContent = "🔇 Səsi dayandır";
+          heartBurst(innerWidth / 2, innerHeight / 2, 14);
+        } else {
+          bgm.pause();
+          musicOn = false;
+          musicBtn.textContent = "🎶 Həzin melodiya";
+        }
+      } catch (e) {
+        openModalTyping("Musiqi açılmadı 😅\nBir dəfə ekrana toxun, sonra yenə bas.", 30);
+      }
+    });
+
+    // ===== İLK TYPING =====
+    typeText(document.getElementById("typed1"), introText, 68);
+
+    // ===== Scene 1 -> 2 =====
+    document.getElementById("go1").addEventListener("click", () => {
+      if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+      const mc = document.getElementById("mainCard");
+      mc.classList.add("shake");
+      setTimeout(() => mc.classList.remove("shake"), 550);
+      show("s2");
+    });
+
+    // ===== OYUN 1 =====
+    const correct1 = 2;
+    const game1Hint = document.getElementById("game1Hint");
+    document.querySelectorAll(".cardBtn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const pick = Number(btn.dataset.pick);
+        if (pick === correct1) {
+          if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+          btn.textContent = "Tapdın 🤍";
+          heartBurst(e.clientX, e.clientY, 18);
+          game1Hint.textContent = "Afərin 🤍 İndi davam edirik…";
+          setTimeout(() => show("s3"), 850);
+        } else {
+          if (navigator.vibrate) navigator.vibrate(40);
+          heartBurst(e.clientX, e.clientY, 6);
+          game1Hint.textContent = "Yox e 😄 bir də cəhd et…";
+        }
+      });
+    });
+
+    // ===== OYUN 2 =====
+    const tapZone = document.getElementById("tapZone");
+    const game2Hint = document.getElementById("game2Hint");
+    const progressBar = document.getElementById("progressBar");
+    const secretLine = document.getElementById("secretLine");
+    let done = 0;
+
+    const secretPieces = [
+      "Həyatım…",
+      "bu sözlər…",
+      "sənə aid hisslərimdir 🤍",
+      "mən səni sevirəm…",
+      "hər zaman sevəcəyəm."
+    ];
+
+    function typeInto(el, text, speed = 26) {
+      el.textContent = "";
+      let i = 0;
+      return new Promise(res => {
+        (function loop() {
+          el.textContent = text.slice(0, i++);
+          if (i <= text.length) setTimeout(loop, speed);
+          else res();
+        })();
+      });
+    }
+
+    function updateProgress() {
+      const pct = Math.round((done / 5) * 100);
+      progressBar.style.width = pct + "%";
+    }
+
+    function pickCorrectIndices(total = 9, correctCount = 5) {
+      const firstHalf = [0, 1, 2, 3];
+      const set = new Set();
+      while (set.size < 2) {
+        set.add(firstHalf[Math.floor(Math.random() * firstHalf.length)]);
+      }
+      while (set.size < correctCount) {
+        set.add(Math.floor(Math.random() * total));
+      }
+      return set;
+    }
+
+    function buildTapHearts() {
+      tapZone.innerHTML = "";
+      secretLine.textContent = "";
+      done = 0;
+      updateProgress();
+
+      const total = 9;
+      const correctSet = pickCorrectIndices(total, 5);
+
+      for (let i = 0; i < total; i++) {
+        const t = document.createElement("div");
+        t.className = "tapHeart";
+        t.textContent = "🤍";
+        t.dataset.correct = correctSet.has(i) ? "1" : "0";
+
+        t.addEventListener("click", async (e) => {
+          if (t.classList.contains("done")) return;
+
+          if (t.dataset.correct === "1") {
+            t.classList.add("done", "correct");
+            done++;
+
+            if (navigator.vibrate) navigator.vibrate(25);
+            heartBurst(e.clientX, e.clientY, 10);
+
+            game2Hint.textContent = `Düz tapdın 🤍 (${done}/5)`;
+            updateProgress();
+
+            const combined = secretPieces.slice(0, done).join(" ");
+            await typeInto(secretLine, combined, 22);
+
+            if (done >= 5) {
+              if (navigator.vibrate) navigator.vibrate([60, 30, 60]);
+              heartBurst(innerWidth / 2, innerHeight / 2, 20);
+
+              await typeInto(secretLine, "Mən səni çox sevirəm… hər zamann 🤍", 22);
+              game2Hint.textContent = "Bir az oxu… sonra davam edək 🤍";
+
+              setTimeout(async () => {
+                show("s4");
+                typeText(document.getElementById("typedName"), girlName, 70);
+
+                await typeWithPause(document.getElementById("msgLine"), messages[msgIndex], 420, 26);
+
+                const memoryLine = document.getElementById("memoryLine");
+                memoryLine.classList.remove("show");
+                setTimeout(() => memoryLine.classList.add("show"), 3200);
+
+              }, FINAL_READ_MS);
+            }
+
+            setTimeout(() => t.classList.remove("correct"), 260);
+          } else {
+            t.classList.add("wrong");
+            if (navigator.vibrate) navigator.vibrate(18);
+            heartBurst(e.clientX, e.clientY, 5);
+            game2Hint.textContent = "Az qaldı 😄 başqasını seç…";
+            setTimeout(() => t.classList.remove("wrong"), 300);
+          }
+        });
+
+        tapZone.appendChild(t);
+      }
+    }
+    buildTapHearts();
+
+    // ===== MESAJLAR =====
+    document.getElementById("nextMsg").addEventListener("click", async (e) => {
+      msgIndex = (msgIndex + 1) % messages.length;
+      heartBurst(e.clientX, e.clientY, 8);
+      await typeWithPause(document.getElementById("msgLine"), messages[msgIndex], 350, 26);
+    });
+
+    document.getElementById("toExtra").addEventListener("click", () => show("s5"));
+    document.getElementById("toLove").addEventListener("click", () => show("s6"));
+
+    // ===== Scene 5 seçim modalı =====
+    const pickMessages = {
+      beauty: {
+        plain:
+          "Sən gözəlsən…😍\n" +
+          "Amma sənin gözəlliyin baxışlarında yox,\n" +
+          "ürəyinin dərinliyindədir ✨\n\n" +
+          "Və mən bunu hər gün daha çox anlayıram…🤍",
+        html:
+          "Sən gözəlsən…😍<br>" +
+          "Amma sənin gözəlliyin baxışlarında yox,<br>" +
+          "<b>ürəyinin dərinliyindədir</b> ✨<br><br>" +
+          "<i>Və mən bunu hər gün daha çox anlayıram…🤍</i>"
+      },
+
+      peace: {
+        plain:
+          "Sən mənim üçün sadəcə bir hiss deyilsən…\n" +
+          "Sən içimdə hər şeyi daha mənalı edən səbəbsən 🤍\n\n" +
+          "Sənin varlığının özü mənə kifayətdir…😘",
+        html:
+          "Sən mənim üçün sadəcə bir hiss deyilsən…<br>" +
+          "sən <b>içimdə hər şeyi daha mənalı edən səbəbsən</b> 🤍<br><br>" +
+          "<i>Sənin varlığın özü kifayətdir…😘</i>"
+      },
+
+      heart: {
+        plain:
+          "Ən doğrusu budur…\n" +
+          "Çünki sən mənim qəlbimdə sözlə izah olunmayan bir yerdəsən 🤍\n\n" +
+          "Mən səni sevməyi heç vaxt şübhə etmədən seçmişəm.",
+        html:
+          "Ən doğrusu budur…<br>" +
+          "Çünki sən <b>mənim qəlbimdə sözlə izah olunmayan bir yerdəsən</b> 🤍<br><br>" +
+          "<b>Mən səni sevməyi heç vaxt şübhə etmədən seçmişəm.</b>"
+      }
+    };
+
+    // ✅ DƏYİŞDİ: əvvəl kənarlar oxunsun, sonra orta açılsın
+    let sideRead = { beauty: false, peace: false };
+    const heartPickBtn = document.getElementById("heartPick");
+
+    function updateHeartLockUI() {
+      const unlocked = sideRead.beauty && sideRead.peace;
+      if (heartPickBtn) {
+        heartPickBtn.disabled = !unlocked;
+        heartPickBtn.title = unlocked ? "İndi seçə bilərsən 🤍" : "Əvvəl Gözəllik + Hüzur oxu 🤍";
+      }
+    }
+    updateHeartLockUI();
+
+    document.querySelectorAll(".pickBtn").forEach(btn => {
+      btn.addEventListener("click", async (e) => {
+        const key = btn.dataset.pick;
+
+        // orta düymə kilidlidirsə, xəbərdarlıq modalı
+        if (key === "heart" && !(sideRead.beauty && sideRead.peace)) {
+          if (navigator.vibrate) navigator.vibrate(30);
+          heartBurst(e.clientX, e.clientY, 10);
+          await openModalTyping(
+            "Həyatımm 😄\nƏvvəl kənarlardakı ikisini oxu:\n“Gözəllik” və “Hüzur” 🤍\nSonra ortanı seçək 😉",
+            26
+          );
+          return;
+        }
+
+        const pack = pickMessages[key];
+
+        // kənarları oxundu kimi işarələ + UI yenilə
+        if (key === "beauty") { sideRead.beauty = true; updateHeartLockUI(); }
+        if (key === "peace") { sideRead.peace = true; updateHeartLockUI(); }
+
+        if (key === "heart") {
+          if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+          heartBurst(innerWidth / 2, innerHeight / 2, 26);
+        } else {
+          if (navigator.vibrate) navigator.vibrate(25);
+          heartBurst(e.clientX, e.clientY, 10);
+        }
+
+        await openModalTyping(pack.plain, 24, pack.html);
+      });
+    });
+
+    // ===== FINAL: “Yox” yavaş-yavaş yox olsun =====
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    let noFade = 1;
+
+    function fadeNo() {
+      noFade -= 0.28;
+      noBtn.style.opacity = Math.max(0, noFade).toString();
+      noBtn.style.transform = `scale(${Math.max(0.75, noFade)})`;
+      if (navigator.vibrate) navigator.vibrate(18);
+      if (noFade <= 0) {
+        noBtn.style.display = "none";
+      }
+    }
+    noBtn.addEventListener("click", fadeNo);
+    noBtn.addEventListener("pointerenter", fadeNo);
+
+    // YES: fişəng + işıq dalğası + sevgi məktubu
+    yesBtn.addEventListener("click", async (e) => {
+      if (navigator.vibrate) navigator.vibrate([70, 40, 70, 40, 140]);
+      const mc = document.getElementById("mainCard");
+      mc.classList.add("shake");
+      setTimeout(() => mc.classList.remove("shake"), 700);
+
+      heartBurst(e.clientX, e.clientY, 28);
+      heartBurst(innerWidth / 2, innerHeight / 2, 40);
+
+      setTargetVolume(0.36);
+
+      lightWave();
+      fireworksWaveBig();
+      const fwTimer = setInterval(() => { fireworksWaveBig(); lightWave(); }, 900);
+      setTimeout(() => clearInterval(fwTimer), 3600);
+
+      petalsBurst(2100, 28);
+
+      const plain =
+        "Canımm…\n\n" +
+        "Bu etdiyim hər şey təsadüfi deyil —\n" +
+        "hamısı sənə olan hisslərimdən gəlir.\n\n" +
+        "Mən səni hər zaman sevəcəyəm…\n\n" +
+        "Bu sadəcə söz deyil —\n" +
+        "bu mənim seçimimdir 🤍\n\n" +
+        "— hər şey sənin üçün, həyatım";
+
+      const formatted =
+        `Canımm…<br><br>
+  Bu etdiyim hər şey təsadüfi deyil —<br>
+  hamısı sənə olan hisslərimdən gəlir.<br><br>
+  <b>Mən səni hər zaman sevəcəyəm…</b><br><br>
+  Bu sadəcə söz deyil —<br>
+  <b>bu mənim seçimimdir 🤍</b><br><br>
+  <span style="opacity:.9">— hər şey sənin üçün, həyatım</span>`;
+
+      await openModalTyping(plain, 24, formatted);
+
+      const goLetterOnce = () => {
+        modalClose.removeEventListener("click", goLetterOnce);
+        setTimeout(() => {
+          show("s7");
+          fillLetter();
+        }, 220);
+      };
+      modalClose.addEventListener("click", goLetterOnce);
+    });
+
+    function fillLetter() {
+      const box = document.getElementById("letterBox");
+      const text =
+        `Bu səhifəni niyə etdim?
+
+Çünki bəzi hisslər var ki,
+sadəcə “demək” yetmir.
+
+Mən səni seçdim...
+Hər gün hər an...
+Eyni ürəklə...
+
+— sənin üçün, Məryəmim 🤍`;
+      typeText(box, text, 22);
+    }
+
+    document.getElementById("replay").addEventListener("click", () => {
+      msgIndex = 0;
+      document.getElementById("memoryLine").classList.remove("show");
+
+      // ✅ replay edəndə Scene5 kilidi də sıfırlansın
+      sideRead = { beauty: false, peace: false };
+      updateHeartLockUI();
+
+      buildTapHearts();
+      show("s1");
+      typeText(document.getElementById("typed1"), introText, 68);
+      if (musicOn) setTargetVolume(0.20);
+    });
+  </script>
+</body>
+
+</html>
